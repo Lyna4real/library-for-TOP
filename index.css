@@ -1,0 +1,11 @@
+div[id^='Book']{
+    margin:5vh;
+    border: solid, palevioletred;
+    width:150px;
+    height:100px;
+    padding:10px;
+}
+
+form>*{
+    display: block;
+}
