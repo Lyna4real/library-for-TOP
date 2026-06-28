@@ -1,28 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script src="index.js" defer></script>
-    <link rel="stylesheet" href="index.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Reading Journal</title>
+  <script src="index.js" defer></script>
+  <link rel="stylesheet" href="index.css">
 </head>
 <body>
-    <section></section>
-    <button>Add new book</button>
-    <dialog>
-        <form method="dialog">
-            <label for="name">Title</label>
-            <input type="text" id="name" class="data">
-            <label for="author">Author</label>
-            <input type="text" id="author" class="data">
-            <label for="pages">Number of pages</label>
-            <input type="text" id="pages" class="data">
-            <label for="state">State</label>
-            <input type="text" id="state" class="data" placeholder="Read or not yet?">
-            <input type="submit" value="Submit" class="sub">
-            <button class="canceler">Cancel</button>
-        </form>
-    </dialog>   
+
+  <header class="diary-header">
+    <h1 class="diary-title">My Reading Journal</h1>
+    <p class="diary-subtitle">a record of books & stories</p>
+  </header>
+
+  <section id="bookGrid"></section>
+
+  <button class="add-btn">Add a book</button>
+
+  <dialog>
+    <form method="dialog">
+      <label for="name">Title</label>
+      <input type="text" id="name" class="data" placeholder="The name of the book...">
+
+      <label for="author">Author</label>
+      <input type="text" id="author" class="data" placeholder="Written by...">
+
+      <label for="pages">Pages</label>
+      <input type="text" id="pages" class="data" placeholder="How many pages?">
+
+      <div class="form-actions">
+        <input type="submit" value="Add to journal" class="sub">
+        <button type="button" class="canceler">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
 </body>
 </html>

@@ -1,11 +1,334 @@
-div[id^='Book']{
-    margin:5vh;
-    border: solid, palevioletred;
-    width:150px;
-    height:100px;
-    padding:10px;
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Patrick+Hand&display=swap');
+
+:root {
+  --parchment: #F5EDD9;
+  --parchment-dark: #EAD9BB;
+  --ink: #2E1F0E;
+  --ink-faded: #6B4F35;
+  --rose: #C4786A;
+  --rose-light: #F0D5CE;
+  --sage: #7A8F74;
+  --sage-light: #DDE8D7;
+  --cream: #FBF5E8;
+  --gold: #B8860B;
+  --shadow: rgba(46, 31, 14, 0.12);
 }
 
-form>*{
-    display: block;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--parchment);
+  font-family: 'Lora', serif;
+  color: var(--ink);
+  padding: 2rem 1.5rem 3rem;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--rose) 0px, var(--rose) 24px,
+    var(--gold) 24px, var(--gold) 26px,
+    var(--parchment-dark) 26px, var(--parchment-dark) 50px
+  );
+  z-index: 10;
+}
+
+/* ── Header ── */
+
+.diary-header {
+  text-align: center;
+  padding: 1.5rem 0 1rem;
+  border-bottom: 1px solid var(--parchment-dark);
+  margin-bottom: 1.5rem;
+}
+
+.diary-header::after {
+  content: '✦ ✦ ✦';
+  display: block;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 6px;
+  margin-top: 0.5rem;
+}
+
+.diary-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.diary-subtitle {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 13px;
+  color: var(--ink-faded);
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+/* ── Book grid ── */
+
+section {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ── Book cards ── */
+
+.book-card {
+  background: var(--cream);
+  border-radius: 2px 8px 8px 2px;
+  padding: 1rem 1rem 0.75rem;
+  position: relative;
+  border-left: 5px solid var(--rose);
+  box-shadow: 2px 3px 10px var(--shadow), -1px 0 0 var(--parchment-dark);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.book-card:nth-child(3n + 1) { border-left-color: var(--rose);  transform: rotate(-0.4deg); }
+.book-card:nth-child(3n + 2) { border-left-color: var(--sage);  transform: rotate(0.3deg);  }
+.book-card:nth-child(3n + 3) { border-left-color: var(--gold);  transform: rotate(-0.2deg); }
+
+.book-card:hover {
+  transform: rotate(0deg) translateY(-3px);
+  box-shadow: 4px 8px 18px var(--shadow);
+}
+
+/* coffee-ring watermark */
+.book-card::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 60% 40%, rgba(184,134,11,0.08) 0%, rgba(184,134,11,0.15) 50%, transparent 70%);
+  border: 1px solid rgba(184, 134, 11, 0.12);
+}
+
+.book-number {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 1px;
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+}
+
+.book-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+
+.book-author {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 12px;
+  color: var(--ink-faded);
+  margin-bottom: 6px;
+}
+
+.book-pages {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 11px;
+  color: var(--sage);
+  margin-bottom: 10px;
+}
+
+/* ── Card action buttons ── */
+
+.card-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  border-top: 1px dashed var(--parchment-dark);
+  padding-top: 8px;
+  margin-top: 4px;
+}
+
+.btn-status {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  border: 1px solid var(--sage);
+  cursor: pointer;
+  transition: all 0.15s;
+  background: var(--sage-light);
+  color: var(--sage);
+}
+
+.btn-status.read-state {
+  background: var(--rose-light);
+  color: var(--rose);
+  border-color: var(--rose);
+}
+
+.btn-delete {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  border: 1px solid var(--parchment-dark);
+  background: transparent;
+  color: var(--ink-faded);
+  cursor: pointer;
+  margin-left: auto;
+  transition: all 0.15s;
+}
+
+.btn-delete:hover {
+  background: var(--rose-light);
+  border-color: var(--rose);
+  color: var(--rose);
+}
+
+/* ── Add book button ── */
+
+button.add-btn {
+  display: block;
+  margin: 0 auto;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 14px;
+  letter-spacing: 1px;
+  padding: 10px 28px;
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button.add-btn:hover {
+  background: var(--rose);
+}
+
+/* ── Dialog ── */
+
+dialog {
+  border: none;
+  border-radius: 4px;
+  padding: 2rem;
+  width: 320px;
+  max-width: 90vw;
+  background: var(--cream);
+  box-shadow: 0 12px 40px rgba(46, 31, 14, 0.3);
+  border-top: 4px solid var(--rose);
+}
+
+dialog::backdrop {
+  background: rgba(46, 31, 14, 0.45);
+}
+
+dialog::before {
+  content: 'New Entry';
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 20px;
+  color: var(--ink);
+  text-align: center;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed var(--parchment-dark);
+}
+
+form label {
+  display: block;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 12px;
+  color: var(--ink-faded);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 4px;
+  margin-top: 0.9rem;
+}
+
+form label:first-child {
+  margin-top: 0;
+}
+
+form input.data {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--parchment-dark);
+  border-radius: 3px;
+  background: var(--parchment);
+  font-family: 'Lora', serif;
+  font-size: 14px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+form input.data:focus {
+  border-color: var(--rose);
+}
+
+form input.data::placeholder {
+  color: var(--ink-faded);
+  opacity: 0.5;
+  font-style: italic;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 1.25rem;
+}
+
+input.sub {
+  flex: 1;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 13px;
+  padding: 9px;
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: background 0.2s;
+}
+
+input.sub:hover {
+  background: var(--rose);
+}
+
+button.canceler {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 13px;
+  padding: 9px 14px;
+  background: transparent;
+  color: var(--ink-faded);
+  border: 1px solid var(--parchment-dark);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+button.canceler:hover {
+  border-color: var(--ink-faded);
 }

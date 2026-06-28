@@ -1,107 +1,106 @@
-const myLibrary=[];
+const myLibrary = [];
+let bookCounter = 0;
 
-function book(name, author, pages, state){
-    this.id= 'Book' +crypto.randomUUID();
-    this.name=name;
-    this.author=author;
-    this.pages=pages;
-    this.state=state;
+class book{
+    constructor (name, author, pages, state) {
+        this.id = 'book-' + crypto.randomUUID();
+        this.name = name;
+        this.author = author;
+        this.pages = pages;
+        }
 }
 
-function addBookToLibrary(){
-    let bookN1 = new book('prince', 'machiavelli', 164, 'not-read');
-    myLibrary.push(bookN1);
-    let bookN2= new book('Animal Farm', 'George Orwell', 141, 'read')
-    myLibrary.push(bookN2);
+function addBookToLibrary() {
+  myLibrary.push(new book('The Prince', 'Machiavelli', 164));
+  myLibrary.push(new book('Animal Farm', 'George Orwell', 141));
 }
 
-let smth= document.querySelector('section');
+const grid = document.getElementById('bookGrid');
+const addBtn = document.querySelector('.add-btn');
+const dialog = document.querySelector('dialog');
+const nameD = document.getElementById('name');
+const authorD = document.getElementById('author');
+const pagesD = document.getElementById('pages');
+const submitInput = document.querySelector('.sub');
+const canceler = document.querySelector('.canceler');
+
+function renderBook(book) {
+  bookCounter++;
+
+  const card = document.createElement('div');
+  card.className = 'book-card';
+  card.id = book.id;
+
+  const num = document.createElement('div');
+  num.className = 'book-number';
+  num.textContent = 'No. ' + String(bookCounter).padStart(2, '0');
+
+  const title = document.createElement('div');
+  title.className = 'book-title';
+  title.textContent = book.name;
+
+  const author = document.createElement('div');
+  author.className = 'book-author';
+  author.textContent = book.author;
+
+  const pages = document.createElement('div');
+  pages.className = 'book-pages';
+  pages.textContent = book.pages + ' pages';
+
+  const actions = document.createElement('div');
+  actions.className = 'card-actions';
+
+  const statusBtn = document.createElement('button');
+  statusBtn.addEventListener('click', () => {
+    const reading = statusBtn.classList.toggle('read-state');
+    statusBtn.textContent = reading ? 'Read ✓' : 'Not read yet';
+    const idx = myLibrary.findIndex(b => b.id === book.id);
+    if (idx !== -1) myLibrary[idx].state = reading ? 'read' : 'not read';
+  });
+
+  const delBtn = document.createElement('button');
+  delBtn.className = 'btn-delete';
+  delBtn.textContent = 'remove';
+  delBtn.addEventListener('click', () => {
+    const idx = myLibrary.findIndex(b => b.id === book.id);
+    if (idx !== -1) myLibrary.splice(idx, 1);
+    card.remove();
+  });
+
+  actions.appendChild(statusBtn);
+  actions.appendChild(delBtn);
+  card.append(num, title, author, pages, actions);
+  grid.appendChild(card);
+}
 
 addBookToLibrary();
+myLibrary.forEach(renderBook);
 
+addBtn.addEventListener('click', () => {
+  dialog.showModal();
+});
 
+canceler.addEventListener('click', () => {
+  dialog.close();
+  clearInputs();
+});
 
-let btn= document.querySelector('button');
-let dialog=document.querySelector('dialog');
-let inputs= document.querySelectorAll('input');
-let inputsArr= Array.from(inputs);
-let SubmitInput=document.querySelector('.sub')
+submitInput.addEventListener('click', (e) => {
+  e.preventDefault();
+  if (!nameD.value.trim()) return;
+  const nbook = new book(
+    nameD.value.trim(),
+    authorD.value.trim() || 'Unknown',
+    pagesD.value.trim() || '?',
+  );
+  myLibrary.push(nbook);
+  renderBook(nbook);
+  dialog.close();
+  clearInputs();
+});
 
-let nameD=document.querySelector('#name');
-let authorD=document.querySelector('#author');
-let pagesD=document.querySelector('#pages');
-let stateD=document.querySelector('#state')
-let canceler=document.querySelector('.canceler')
-
-
-btn.addEventListener('click', ()=>{
-    dialog.style.display='block';
-    btn.style.display='none'
-})
-
-
-
-SubmitInput.addEventListener('click', ()=>{
-    //creating and adding to library
-    let userBook= new book (`${nameD.value}`, `${authorD.value}`, `${pagesD.value}`, `${stateD.value}`);
-    myLibrary.push(userBook);
-
-    //displaying the newly added book
-    let itemDisp =document.createElement('div');
-    itemDisp.id= userBook.id;
-    itemDisp.innerText=`Name: ${userBook.name} \n Author: ${userBook.author}\n Number of Pages: ${userBook.pages}\n State: ${userBook.state}`;
-    smth.appendChild(itemDisp);
-
-    //refresh the inputs:
-    nameD.value='';
-    authorD.value='';
-    pagesD.value='';
-    stateD.value='';
-})
-
-
-canceler.addEventListener('click', ()=>{
-    dialog.style.display='none';
-    btn.style.display='block'
-})
-
-
-// diplaying the default books
-myLibrary.forEach((item)=>{
-    let itemDisp =document.createElement('div');
-    itemDisp.id= item.id;
-    itemDisp.innerText=`Name: ${item.name} \n Author: ${item.author}\n Number of Pages: ${item.pages}\n State: ${item.state}`;
-    smth.appendChild(itemDisp);
-
-    // creating a button that deletes the newly added book
-    let deleteBook=document.createElement('button');
-    deleteBook.innerText='delete';
-    itemDisp.appendChild(deleteBook);
-
-    //attributing the deleting function to the delete button
-    deleteBook.addEventListener('click', ()=>{
-        function getId(){return itemDisp.id}
-        theElementId=getId();
-        let index= myLibrary.findIndex((element)=>element.id===theElementId);
-        if(index!==-1){
-            myLibrary.splice(index, 1);
-        }
-        
-        itemDisp.remove();
-    })
-
-
-    // adding the read status feature
-    let readingStatus=document.createElement('button');
-    itemDisp.appendChild(readingStatus);
-    readingStatus.innerText='not read'
-  
-
-    readingStatus.addEventListener('click', ()=>{
-        if(readingStatus.innerText==='not read'){
-            readingStatus.innerText='read'
-        }else{
-            readingStatus.innerText='not read'
-        }
-    })
-    })
+function clearInputs() {
+  nameD.value = '';
+  authorD.value = '';
+  pagesD.value = '';
+}
